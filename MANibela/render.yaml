@@ -5,10 +5,11 @@ services:
   - type: web
     name: manibela-api
     runtime: docker
+    rootDir: MANIbela
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /api/health
-    plan: starter
+    plan: free
     envVars:
       - key: ALLOWED_ORIGINS
         sync: false        # set to your Netlify address, e.g. https://manibela.netlify.app
