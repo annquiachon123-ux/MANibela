@@ -1,0 +1,12 @@
+# Netlify hosts ONLY the website (static files in /frontend).
+# The Python backend must run elsewhere (see README).
+[build]
+  publish = "frontend"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Allow the camera for this site only (a policy that blocks it would break the app)
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=()"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"

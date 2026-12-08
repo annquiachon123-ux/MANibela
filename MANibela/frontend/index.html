@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MANibela driver monitor</title>
+  <meta name="description" content="Browser-based driver drowsiness monitor using face tracking. Experimental aid, not a safety guarantee.">
+  <meta name="theme-color" content="#12161b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <div class="brand">
+      <h1>MANibela</h1>
+      <p>Driver drowsiness monitor</p>
+    </div>
+    <div class="actions">
+      <button id="startBtn" class="btn primary" type="button">Start camera</button>
+      <button id="stopBtn" class="btn" type="button" disabled>Stop camera</button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <section class="left" aria-label="Live camera">
+
+      <div id="stage" class="stage" data-state="off">
+        <video id="video" playsinline muted autoplay></video>
+        <canvas id="overlay"></canvas>
+
+        <div id="lowLight" class="badge" hidden>Low-light mode</div>
+        <div id="banner" class="banner" role="alert" hidden></div>
+
+        <div id="placeholder" class="placeholder">
+          <p class="ph-title">Camera is off</p>
+          <p class="ph-text">Select <strong>Start camera</strong> and allow camera access. Frames are sent to the server for analysis and are not stored.</p>
+        </div>
+      </div>
+
+      <div id="strip" class="strip" data-level="idle">
+        <div class="strip-main">
+          <p id="statusWord" class="status-word" aria-live="polite">Camera off</p>
+          <p id="statusHint" class="status-hint">Start the camera to begin monitoring.</p>
+        </div>
+
+        <ul class="lamps" aria-label="Detection checks">
+          <li id="lampEyes" class="lamp"><span class="dot"></span><span class="lamp-label">Eyes</span><span class="lamp-value">–</span></li>
+          <li id="lampGaze" class="lamp"><span class="dot"></span><span class="lamp-label">Gaze</span><span class="lamp-value">–</span></li>
+          <li id="lampMouth" class="lamp"><span class="dot"></span><span class="lamp-label">Mouth</span><span class="lamp-value">–</span></li>
+        </ul>
+
+        <div id="closure" class="closure" hidden>
+          <div class="closure-text"><span id="closureLabel">Eyes closed</span><span id="closureTime">0.0 s</span></div>
+          <div class="closure-track"><div id="closureBar" class="closure-fill"></div></div>
+        </div>
+      </div>
+
+    </section>
+
+    <aside class="right">
+
+      <section class="panel" aria-labelledby="soundTitle">
+        <h2 id="soundTitle">Alarm sound</h2>
+        <div class="sound-row">
+          <label class="slider">
+            <span>Volume</span>
+            <input id="volume" type="range" min="0" max="100" value="70">
+          </label>
+          <button id="muteBtn" class="btn small" type="button" aria-pressed="false">Mute</button>
+          <button id="testBtn" class="btn small" type="button">Test sound</button>
+        </div>
+        <p class="note">Browsers only allow sound after you interact with the page, so the sound is switched on when you press Start camera. Keep this tab visible while driving.</p>
+      </section>
+
+      <section class="panel history" aria-labelledby="histTitle">
+        <h2 id="histTitle">Safety event history</h2>
+        <ol id="events" class="events">
+          <li class="empty">No events recorded</li>
+        </ol>
+      </section>
+
+      <section class="panel" aria-labelledby="aboutTitle">
+        <h2 id="aboutTitle">Before you rely on it</h2>
+        <p class="note">MANibela is an experimental aid. It can miss signs of drowsiness and can raise false alarms. It does not measure alertness and is no substitute for rest or safe driving.</p>
+        <p id="connection" class="conn" data-state="idle">Server: not connected</p>
+      </section>
+
+    </aside>
+  </main>
+
+  <canvas id="grab" hidden></canvas>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

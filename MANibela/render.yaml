@@ -1,0 +1,16 @@
+# Render Blueprint for the Python backend.
+# Check Render's current plans before deploying: MediaPipe + OpenCV need
+# roughly 400-500 MB of RAM, which is tight on very small instances.
+services:
+  - type: web
+    name: manibela-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    plan: starter
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false        # set to your Netlify address, e.g. https://manibela.netlify.app
+      - key: MAX_SESSIONS
+        value: "10"
